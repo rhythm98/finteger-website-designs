@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Finteger Global website: three design directions (version 2)</title>
+<link rel="icon" href="https://fintegerglobal.com/wp-content/uploads/2019/09/three-dots.png">
+<style>
+:root{--ink:#1c2a39;--muted:#5d6b7b;--line:#e4e8ee;--navy:#304156;--yellow:#ffcf2f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f6f7f9;line-height:1.6;font-size:16px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+header{padding:56px 0 30px}
+h1{font-size:clamp(1.8rem,3vw,2.5rem);margin:0;letter-spacing:-.02em;color:var(--navy)}
+header p{max-width:74ch;color:var(--muted);margin:12px 0 0}
+.v2{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:14px;padding:20px 24px}
+.v2 h2{margin:0 0 8px;font-size:1.05rem;color:var(--navy)}
+.v2 ul{margin:0;padding-left:20px;color:#3b4a5c;columns:2;column-gap:40px}
+.v2 li{padding:3px 0;break-inside:avoid}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:box-shadow .25s,transform .25s}
+.card:hover,.card:focus-visible{box-shadow:0 22px 44px -26px rgba(23,38,54,.45);transform:translateY(-3px)}
+.card:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.thumb{position:relative;aspect-ratio:1440/1500;overflow:hidden;border-bottom:1px solid var(--line);background:#eef1f5}
+.thumb iframe{position:absolute;left:0;top:0;width:1440px;height:1500px;border:0;transform-origin:0 0;pointer-events:none}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{margin:0;font-size:1.3rem;color:var(--navy)}
+.body .idea{color:var(--muted)}
+dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+dt{font-weight:600;color:var(--navy)}
+dd{margin:0;color:#3b4a5c}
+.effort{display:inline-block;font-weight:600;border-radius:6px;padding:0 8px;font-size:14px}
+.low{background:#e3f4e8;color:#1f6b3a}.med{background:#fff3cc;color:#7a5a00}.high{background:#fde6e1;color:#8a2c17}
+.open{margin-top:auto;padding-top:8px;font-weight:600;color:var(--navy)}
+section.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin:30px 0 64px}
+.note{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.note h3{margin:0 0 10px;color:var(--navy);font-size:1.1rem}
+.note ul,.note ol{margin:0;padding-left:20px;color:#3b4a5c}
+.note li{padding:3px 0}
+code{font-size:.9em;background:#eef1f5;border-radius:4px;padding:1px 5px}
+@media (max-width:1100px){.grid,section.notes{grid-template-columns:1fr}.v2 ul{columns:1}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Finteger Global website: three design directions</h1>
+  <p>Draft homepages for internal review, <b>version 2 (17 Dec 2026)</b>. All three use the same real content from
+  today's site:
+  <ul>
+    <li>the three service lines and the five published case studies;</li>
+    <li>the partners, with their photos;</li>
+    <li>all five offices, with their local contacts.</li>
+  </ul>
+  Each can be built inside the current Consulting theme without reinstalling it or touching its licence. Pick one
+  direction, or mix parts; the inner pages then follow it.</p>
+  <div class="v2">
+    <h2>What changed in version 2</h2>
+    <p>Revised with what was learned while working on the live site the same day.</p>
+    <ul>
+      <li>The real logo and partner photos, instead of drawn stand-ins.</li>
+      <li>The exact brand colours measured on the live site: navy <code>#304156</code> and yellow <code>#FFCF2F</code>.</li>
+      <li>"Book a consultation" opens an enquiry form on the page, with the Cloudflare security check, instead of an email link.</li>
+      <li>A section for the new UAE company set-up questionnaire (<code>/business-setup/</code>) and its four steps.</li>
+      <li>Every office with its local contact: the consulting partners in Korea, Kazakhstan and Cambodia, plus phone numbers.</li>
+      <li>The menu uses the site's real pages, and the footer year updates itself.</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <a class="card" href="concept-1-refresh.html">
+      <div class="thumb"><iframe src="concept-1-refresh.html" title="Concept 1 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="body">
+        <h2>1. Refresh</h2>
+        <p class="idea">Today's navy, yellow and Montserrat, rebuilt properly: a real headline, client results up front, readable text, and services and case studies that are easy to scan.</p>
+        <dl>
+          <dt>Best if</dt><dd>you want a quick, low-risk upgrade that still looks like Finteger today.</dd>
+          <dt>Effort</dt><dd><span class="effort low">Low</span>
+            <ul>
+              <li>theme options for fonts and colours;</li>
+              <li>the home page rebuilt with WPBakery rows;</li>
+              <li>a small child-theme stylesheet.</li>
+            </ul>
+            The new business-setup page already uses these colours.</dd>
+        </dl>
+        <span class="open">Open concept 1 &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="concept-2-ledger.html">
+      <div class="thumb"><iframe src="concept-2-ledger.html" title="Concept 2 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="body">
+        <h2>2. Ledger</h2>
+        <p class="idea">A premium advisory look: serif headlines on warm paper, results set out like a financial statement, and an editorial index of services and partners.</p>
+        <dl>
+          <dt>Best if</dt><dd>you want to read like an established advisory firm and lead with results.</dd>
+          <dt>Effort</dt><dd><span class="effort med">Medium</span>
+            <ul>
+              <li>new fonts and background site-wide;</li>
+              <li>custom CSS for the results table and service rows;</li>
+              <li>the header restyled in the theme's header builder;</li>
+              <li>the business-setup page's small stylesheet restyled to match.</li>
+            </ul></dd>
+        </dl>
+        <span class="open">Open concept 2 &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="concept-3-atlas.html">
+      <div class="thumb"><iframe src="concept-3-atlas.html" title="Concept 3 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="body">
+        <h2>3. Atlas</h2>
+        <p class="idea">Dark and global: the five offices on a map drawn from the logo's dot pattern, with local time and a local contact per office, service tiles, and case-study numbers in a sideways row.</p>
+        <dl>
+          <dt>Best if</dt><dd>you want to stand out and lead with the cross-border footprint.</dd>
+          <dt>Effort</dt><dd><span class="effort high">Higher</span>
+            <ul>
+              <li>dark styling on every page and form, including the business-setup page;</li>
+              <li>the map as a custom HTML block;</li>
+              <li>more CSS to re-check after theme updates.</li>
+            </ul></dd>
+        </dl>
+        <span class="open">Open concept 3 &rarr;</span>
+      </div>
+    </a>
+  </div>
+
+  <section class="notes">
+    <div class="note">
+      <h3>What the redesign fixes from today's site</h3>
+      <ul>
+        <li>A real page headline that Google reads. Today the only H1 is "OUR SERVICES".</li>
+        <li>Case-study numbers on the home page ($84.25M corrected, $92.6M identified, 750+ VAT returns), instead of buried in body text.</li>
+        <li>Body text at 17px and left-aligned, instead of 13px and justified.</li>
+        <li>No stock handshakes or gavels: the partners' real photos instead.</li>
+        <li>One clear action everywhere: Book a consultation, which opens the enquiry form.</li>
+        <li>Theme demo posts and the typography page removed from the live site and the sitemap.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Already fixed on the live site (17 Dec 2026)</h3>
+      <ul>
+        <li>The contact form delivers again, through Microsoft 365 over HTTPS. Before, no email from the site had left the server.</li>
+        <li>Both forms have Cloudflare Turnstile spam protection. Tested: bots are refused, people get through.</li>
+        <li>The business-setup page was redesigned to match the site, and its footer year updates itself.</li>
+        <li>Full backup on GitHub, a tested restore, and a one-run rebuild tested on fresh Ubuntu servers.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>How the chosen design gets built, without risk to the live site</h3>
+      <ol>
+        <li>Take a fresh snapshot into the backup repository (README, step 2).</li>
+        <li>Make a practice copy: <code>server/setup-new-server.sh --test-copy</code> on a spare machine, or the local Docker copy (README, step 4). A copy sends no email and never touches the theme licence.</li>
+        <li>Build the design on the copy with the theme's own tools (WPBakery rows, theme options) and a child theme. Never run the demo importer, and never press the theme's Deactivate button.</li>
+        <li>Keep the contact form as Contact Form 7, so the spam check and email delivery keep working. Restyle <code>/business-setup/</code> to the same look; it has its own small stylesheet.</li>
+        <li>Review together, then move the approved pages to the live site in one planned window, with a fresh snapshot just before.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<script>
+// Scale each 1440px-wide preview to its card width.
+function fit(){document.querySelectorAll('.thumb').forEach(function(t){t.firstElementChild.style.transform='scale('+(t.clientWidth/1440)+')';});}
+addEventListener('resize',fit); fit();
+</script>
+</body>
+</html>

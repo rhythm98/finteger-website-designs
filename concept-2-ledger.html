@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Concept 2: Ledger | Finteger Global website redesign (draft)</title>
+<meta name="description" content="Design concept for the Finteger Global website. Draft for internal review.">
+<link rel="icon" href="https://fintegerglobal.com/wp-content/uploads/2019/09/three-dots.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea; --paper-2:#efe8db; --card:#fbf9f4; --ink:#18222e; --navy:#1f3247; --navy-2:#304156;
+  --rule:#d9d0c0; --rule-2:#c9bea9; --muted:#6a6358; --yellow:#ffcf2f;
+  --serif:"Newsreader",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;color:var(--ink);text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.skip{position:absolute;left:-999px;top:8px;background:var(--yellow);padding:8px 14px;z-index:50}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mark{background:linear-gradient(transparent 58%,rgba(255,207,47,.8) 58%,rgba(255,207,47,.8) 90%,transparent 90%);padding:0 .08em}
+
+.concept{background:var(--ink);color:#cfc8bb;font-size:13px;text-align:center;padding:7px 16px}
+.concept b{color:var(--yellow);font-weight:500}
+
+.util{border-bottom:1px solid var(--rule)}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px;color:var(--muted)}
+.util a{text-decoration:none}
+.util a:hover{color:var(--ink)}
+
+header.site{border-bottom:1px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{display:block;height:44px;width:auto}
+.util .u-r{display:flex;gap:26px}
+nav.main ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+nav.main a{text-decoration:none;font-size:15.5px;font-weight:500;position:relative;padding:4px 0}
+nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--ink);transition:right .25s}
+nav.main a:hover::after,nav.main a[aria-current]::after{right:0}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:500;font-size:15.5px;text-decoration:none;padding:13px 22px;border-radius:2px;transition:background-color .2s,color .2s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--navy)}
+.btn-line{border-bottom:1px solid var(--ink);border-radius:0;padding:4px 0}
+.btn-line:hover{color:var(--navy-2)}
+.mnav{display:none}
+.mnav summary{list-style:none;cursor:pointer;font-weight:500;border:1px solid var(--ink);padding:8px 14px}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav[open] ul{position:absolute;right:28px;top:150px;background:var(--card);border:1px solid var(--ink);list-style:none;margin:0;padding:8px;min-width:230px;z-index:30}
+.mnav a{display:block;padding:10px 12px;text-decoration:none}
+.mnav a:hover{background:var(--paper-2)}
+
+/* hero */
+.hero{padding:84px 0 92px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:72px;align-items:end}
+.hero .kicker{color:var(--muted);margin-bottom:26px}
+.hero h1{font-size:clamp(2.8rem,5.6vw,4.7rem);line-height:1.02;letter-spacing:-.025em;font-weight:500}
+.hero h1 em{font-style:italic}
+.hero .lede{margin-top:28px;max-width:52ch;font-size:19px;color:#3d4652}
+.hero .ctas{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:36px}
+
+.statement{background:var(--card);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--paper-2),8px 8px 0 1px var(--rule-2)}
+.statement header{display:flex;justify-content:space-between;align-items:baseline;padding:16px 22px;border-bottom:1px solid var(--ink)}
+.statement header h2{font-size:1.35rem}
+.statement dl{margin:0;padding:6px 22px 10px}
+.statement .r{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed var(--rule-2)}
+.statement .r:last-child{border-bottom:0}
+.statement dt{font-size:15px;color:#36404c;flex:1;display:flex;gap:10px}
+.statement dt::after{content:"";flex:1;min-width:16px;border-bottom:1px dotted var(--rule-2);transform:translateY(-5px)}
+.statement dd{margin:0;font-family:var(--mono);font-weight:500;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.statement footer{border-top:1px solid var(--ink);padding:10px 22px;color:var(--muted)}
+
+/* figures band */
+.figures{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.figures ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.figures li{padding:28px 26px 30px;border-left:1px solid var(--rule)}
+.figures li:first-child{border-left:0;padding-left:0}
+.figures b{display:block;font-family:var(--serif);font-weight:500;font-size:3.4rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.figures span{display:block;margin-top:8px;color:var(--muted);font-size:15px}
+
+/* sections */
+section.blk{padding:110px 0 116px}
+.sec-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:end;margin-bottom:46px}
+.sec-head h2{font-size:clamp(2.1rem,3.6vw,3rem);line-height:1.06;letter-spacing:-.02em}
+.sec-head p{color:#46505c;font-size:18px;max-width:56ch}
+
+/* services index */
+.svc{display:grid;grid-template-columns:90px 1.1fr 1fr 40px;gap:36px;padding:36px 12px;border-top:1px solid var(--ink);text-decoration:none;transition:background-color .25s}
+.svc:last-child{border-bottom:1px solid var(--ink)}
+.svc:hover{background:var(--paper-2)}
+.svc .no{color:var(--muted);padding-top:10px}
+.svc h3{font-size:2.05rem;line-height:1.1;letter-spacing:-.015em}
+.svc p{margin-top:12px;color:#3d4652;max-width:46ch}
+.svc ul{list-style:none;margin:6px 0 0;padding:0}
+.svc li{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.svc li:last-child{border-bottom:0}
+.svc .go{font-family:var(--serif);font-size:2rem;line-height:1;padding-top:6px;transition:transform .25s}
+.svc:hover .go{transform:translateX(6px)}
+
+/* engagements table */
+.eng{width:100%;border-collapse:collapse}
+.eng caption{text-align:left;padding-bottom:12px;color:var(--muted)}
+.eng th{text-align:left;font-weight:500;color:var(--muted);padding:10px 14px 10px 0;border-bottom:1px solid var(--ink)}
+.eng td{padding:22px 14px 22px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.eng tr:last-child td{border-bottom:1px solid var(--ink)}
+.eng .m{font-family:var(--serif);font-size:1.35rem;line-height:1.25}
+.eng .c{color:#46505c;font-size:15.5px;max-width:28ch}
+.eng .fig{font-family:var(--mono);font-weight:500;font-size:1.3rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.eng .o{font-size:15.5px;max-width:40ch}
+.eng a{text-decoration:none;font-family:var(--serif);font-size:1.4rem}
+.eng tbody tr{transition:background-color .2s}
+.eng tbody tr:hover{background:var(--paper-2)}
+
+/* mission */
+.mission{background:var(--navy);color:#e8e1d3}
+.mission .wrap{padding-top:96px;padding-bottom:100px;display:grid;grid-template-columns:200px 1fr;gap:48px}
+.mission .mono{color:#b9b09f;padding-top:14px}
+.mission blockquote{margin:0;font-family:var(--serif);font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.22;letter-spacing:-.01em;font-weight:400;color:#f6f2ea;max-width:30ch}
+.mission blockquote em{color:var(--yellow);font-style:italic}
+
+/* partners */
+.partners{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.partner{padding:40px 40px 44px 0}
+.partner+.partner{padding-left:40px;border-left:1px solid var(--rule)}
+.partner h3{font-size:2.2rem;letter-spacing:-.015em}
+.partner .role{margin-top:6px;color:var(--muted)}
+.partner .creds{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.partner .creds span{border:1px solid var(--rule-2);padding:4px 10px;font-size:12px}
+.partner p{margin-top:18px;color:#3d4652;max-width:52ch}
+.partner .portrait{display:block;width:112px;height:112px;object-fit:cover;border:1px solid var(--ink);filter:grayscale(1);margin-bottom:24px}
+.partner .pm a{text-decoration:none;border-bottom:1px solid var(--rule-2)}
+.partner .pm a:hover{border-color:var(--ink)}
+
+/* offices */
+.offices{border-top:1px solid var(--ink)}
+.orow{display:grid;grid-template-columns:1.1fr .8fr 1.3fr 1.6fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.orow:last-child{border-bottom:1px solid var(--ink)}
+.orow h3{font-size:1.55rem}
+.orow .ctry,.orow address{color:#46505c;font-size:15.5px;font-style:normal}
+.orow .ent{font-size:15.5px;font-weight:500}
+.orow .oc{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.orow .oc a{color:var(--ink)}
+.orow a[href^="tel"]{white-space:nowrap}
+
+/* UAE company set-up, drawn as a form sheet (links to the live /business-setup/ questionnaire) */
+.form-sheet{background:var(--card);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--paper-2),8px 8px 0 1px var(--rule-2)}
+.fs-head{display:flex;justify-content:space-between;gap:16px;padding:12px 22px;border-bottom:1px solid var(--ink);color:var(--muted)}
+.fs-body{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:44px 44px 48px}
+.fs-body h2{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.08;letter-spacing:-.02em}
+.fs-body h2 em{font-style:italic}
+.fs-body p{margin:16px 0 30px;color:#3d4652;max-width:44ch}
+.fs-lines{list-style:none;margin:0;padding:0;align-self:center}
+.fs-lines li{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;padding:15px 0;border-bottom:1px dashed var(--rule-2)}
+.fs-lines li:last-child{border-bottom:0}
+.fs-lines .mono{grid-row:span 2;color:var(--muted);padding-top:5px}
+.fs-lines b{font-family:var(--serif);font-weight:500;font-size:1.35rem}
+.fs-lines i{font-style:normal;color:var(--muted);font-size:15px}
+
+/* contact: the enquiry form on the page */
+.cta{padding:120px 0 128px;text-align:left}
+.cta h2{font-size:clamp(2.6rem,6vw,5rem);line-height:1;letter-spacing:-.03em}
+.cta h2 em{font-style:italic}
+.cta .row{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;margin-top:36px;border-top:1px solid var(--ink);padding-top:32px}
+.cta p{max-width:50ch;color:#3d4652}
+.direct{margin:28px 0 0}
+.direct div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.direct dt{color:var(--muted)}
+.direct dd{margin:0}
+.direct a{text-decoration:none;border-bottom:1px solid var(--rule-2)}
+.direct a:hover{border-color:var(--ink)}
+.enquiry{display:grid;gap:22px;background:var(--card);border:1px solid var(--ink);padding:32px 34px}
+.enquiry label{display:grid;gap:6px}
+.enquiry label .mono{color:var(--muted);font-size:12px}
+.enquiry input,.enquiry textarea{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 0}
+.enquiry textarea{resize:vertical;min-height:110px}
+.enquiry input:focus,.enquiry textarea:focus{outline:none;border-bottom-width:2px;background:linear-gradient(transparent 82%,rgba(255,207,47,.35) 82%)}
+.enquiry .btn{justify-self:start;border:0;cursor:pointer}
+.enquiry .note{font-size:13.5px;color:var(--muted)}
+/* Cloudflare Turnstile, drawn as it appears on the live form */
+.ts{display:flex;align-items:center;gap:12px;width:300px;max-width:100%;height:65px;padding:0 14px;border:1px solid #d6d6d6;border-radius:4px;background:#fafafa;font-family:system-ui,sans-serif}
+.ts-ok{position:relative;flex:none;width:28px;height:28px;border-radius:50%;background:#16a34a}
+.ts-ok::after{content:"";position:absolute;left:10px;top:6px;width:6px;height:12px;border:solid #fff;border-width:0 2.6px 2.6px 0;transform:rotate(45deg)}
+.ts-txt{font-size:15px;color:#1f1f1f}
+.ts-brand{margin-left:auto;text-align:right;line-height:1.3}
+.ts-brand b{display:block;font-size:10.5px;letter-spacing:.12em;color:#404041}
+.ts-brand small{font-size:10px;color:#6b6b6b;text-decoration:underline}
+
+footer{background:var(--paper-2);border-top:1px solid var(--ink);font-size:15px;color:#46505c}
+footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-top:56px;padding-bottom:36px}
+footer h4{margin:0 0 12px;font-family:var(--mono);font-weight:400;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:3px 0}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink);text-decoration:underline}
+footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1px solid var(--rule-2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px}
+
+@media (max-width:1060px){
+  .hero .wrap,.sec-head{grid-template-columns:1fr;gap:36px}
+  .svc{grid-template-columns:60px 1fr 32px}
+  .svc ul{grid-column:2/3}
+  .svc .go{grid-column:3;grid-row:1}
+  .mission .wrap{grid-template-columns:1fr;gap:18px}
+  .cta .row,.fs-body{grid-template-columns:1fr;gap:36px}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  nav.main,.bar>.btn{display:none}
+  .mnav{display:block}
+  .util .wrap span:first-child{display:none}
+  .hero{padding:52px 0 64px}
+  .figures ul{grid-template-columns:1fr 1fr}
+  .figures li{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  .figures li:nth-child(-n+2){border-top:0}
+  .figures b{font-size:2.6rem}
+  section.blk{padding:76px 0 84px}
+  .svc{grid-template-columns:1fr 28px;gap:14px;padding:28px 0}
+  .svc .no{grid-column:1/-1;padding-top:0}
+  .svc ul{grid-column:1/-1}
+  .svc .go{grid-row:2;grid-column:2}
+  .eng thead{display:none}
+  .eng tr{display:grid;grid-template-columns:1fr auto;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .eng td{border:0;padding:4px 0}
+  .eng tr:last-child td{border:0}
+  .eng td:nth-child(1),.eng td:nth-child(2),.eng td:nth-child(4){grid-column:1/-1}
+  .partners{grid-template-columns:1fr}
+  .partner,.partner+.partner{padding:32px 0;border-left:0}
+  .partner+.partner{border-top:1px solid var(--rule)}
+  .orow{grid-template-columns:1fr;gap:4px}
+  .fs-body,.enquiry{padding:24px}
+  .util .u-r{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept"><b>Concept 2 of 3: Ledger</b> &middot; version 2, 17 Dec 2026. Draft for internal review, not the live site. Real logo, photos, offices and contacts from fintegerglobal.com.</div>
+
+<div class="util"><div class="wrap mono"><span>Dubai &middot; Bangalore &middot; Suwon-si &middot; Almaty &middot; Phnom Penh</span><span class="u-r"><a href="https://fintegerglobal.com/business-setup/">UAE company setup &rarr;</a><a href="mailto:contact@fintegerglobal.com">contact@fintegerglobal.com</a></span></div></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Finteger Global home"><img src="https://fintegerglobal.com/wp-content/uploads/2019/09/Dark_logo-e1726395239538.png" alt="Finteger Global" width="164" height="44"></a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="https://fintegerglobal.com/who-we-are/">Who we are</a></li>
+        <li><a href="https://fintegerglobal.com/finteger-services/">Services</a></li>
+        <li><a href="https://fintegerglobal.com/case-studies/">Case studies</a></li>
+        <li><a href="https://fintegerglobal.com/careers/">Careers</a></li>
+        <li><a href="https://fintegerglobal.com/contact-us/">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ink" href="#contact">Book a consultation</a>
+    <details class="mnav">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="https://fintegerglobal.com/who-we-are/">Who we are</a></li>
+        <li><a href="https://fintegerglobal.com/finteger-services/">Services</a></li>
+        <li><a href="https://fintegerglobal.com/case-studies/">Case studies</a></li>
+        <li><a href="https://fintegerglobal.com/careers/">Careers</a></li>
+        <li><a href="https://fintegerglobal.com/business-setup/">UAE company setup</a></li>
+        <li><a href="#contact">Book a consultation</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <p class="kicker mono">Tax &middot; Compliance &middot; Finance advisory</p>
+        <h1 id="h1">Tax and finance, handled with <em class="mark">precision</em> across borders.</h1>
+        <p class="lede">Advisory, compliance management and finance support for companies operating in the UAE, the wider GCC, India and Asia.</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="#contact">Book a consultation</a>
+          <a class="btn btn-line" href="#work">Selected engagements</a>
+        </div>
+      </div>
+      <section class="statement" aria-labelledby="st-h">
+        <header><h2 id="st-h">Selected results</h2><span class="mono" style="color:var(--muted)">From client work</span></header>
+        <dl>
+          <div class="r"><dt>Long-term savings opportunities identified</dt><dd>$92.6M</dd></div>
+          <div class="r"><dt>Tax misclassifications corrected</dt><dd>$84.25M</dd></div>
+          <div class="r"><dt>VAT returns filed, 15+ countries</dt><dd>750+</dd></div>
+          <div class="r"><dt>Transfer pricing reports and forms</dt><dd>250+</dd></div>
+          <div class="r"><dt>Additional tax after 2 years of inspections</dt><dd>Nil</dd></div>
+        </dl>
+        <footer class="mono">Details in the case studies below</footer>
+      </section>
+    </div>
+  </section>
+
+  <div class="figures" aria-label="Firm at a glance">
+    <ul class="wrap">
+      <li><b>36+</b><span>Years of combined partner experience</span></li>
+      <li><b>90+</b><span>Clients served</span></li>
+      <li><b>9+</b><span>Geographies covered</span></li>
+      <li><b>5</b><span>Offices across the Gulf and Asia</span></li>
+    </ul>
+  </div>
+
+  <section class="blk" id="services" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="svc-h">Three practices, one team.</h2>
+        <p>Advice for the questions that carry risk, specialists for the work that has to be right every month, and senior finance support for the decisions in between.</p>
+      </div>
+      <div>
+        <a class="svc" href="https://fintegerglobal.com/service/tax-regulatory-services/">
+          <span class="no mono">No. 01</span>
+          <div><h3>Tax &amp; regulatory services</h3><p>Corporate tax, VAT and transfer pricing across the GCC and beyond, with clear guidance that keeps you ahead of change.</p></div>
+          <ul><li>Corporate tax and Zakat</li><li>Value added tax</li><li>Transfer pricing</li><li>ESR, FATCA/CRS, WHT, PE and POEM</li><li>Tax due diligence</li><li>Training and capacity building</li></ul>
+          <span class="go" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="svc" href="https://fintegerglobal.com/service/managed-services/">
+          <span class="no mono">No. 02</span>
+          <div><h3>Managed services</h3><p>Bookkeeping, tax compliance and payroll run by specialists, on time and accurate, so your team can focus on the business.</p></div>
+          <ul><li>Tax compliance management</li><li>Financial stewardship</li><li>Transaction processing</li><li>Payroll management</li></ul>
+          <span class="go" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="svc" href="https://fintegerglobal.com/service/value-added-services/">
+          <span class="no mono">No. 03</span>
+          <div><h3>Value added services</h3><p>A virtual CFO, sharper reporting, valuations and due diligence when decisions need more than the numbers.</p></div>
+          <ul><li>FP&amp;A and management reporting</li><li>Virtual controller / CFO</li><li>Valuations and restructuring</li><li>Financial due diligence</li><li>Analytics and dashboards</li><li>Policies and SOPs</li></ul>
+          <span class="go" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="work" aria-labelledby="work-h" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="work-h">Selected engagements.</h2>
+        <p>What we were asked to do, for whom, and what it changed.</p>
+      </div>
+      <table class="eng">
+        <caption class="mono">Five recent mandates</caption>
+        <thead><tr><th scope="col">Mandate</th><th scope="col">Client</th><th scope="col">Key figure</th><th scope="col">Outcome</th><th scope="col"><span class="visually-hidden" style="position:absolute;left:-999px">Link</span></th></tr></thead>
+        <tbody>
+          <tr><td class="m">Tax compliance management</td><td class="c">Global organisation, $80B+ assets in 19 countries</td><td class="fig">$84.25M</td><td class="o">Misclassifications corrected; 750+ VAT, 150+ WHT and 250+ TP filings across 15+ countries.</td><td><a href="https://fintegerglobal.com/our-work/tax-compliance-management/" aria-label="Read the tax compliance management case study">&rarr;</a></td></tr>
+          <tr><td class="m">Cost optimisation</td><td class="c">Global organisation, $5.62B revenue</td><td class="fig">$21.3M</td><td class="o">Immediate savings opportunities identified, plus $92.6M long-term, with a self-updating dashboard.</td><td><a href="https://fintegerglobal.com/our-work/cost-optimisation/" aria-label="Read the cost optimisation case study">&rarr;</a></td></tr>
+          <tr><td class="m">Tax advisory &amp; support</td><td class="c">Korean EPC contractor working in Kuwait</td><td class="fig">Nil</td><td class="o">Additional tax after two years of inspections, through planning and documentation from day one.</td><td><a href="https://fintegerglobal.com/our-work/tas/" aria-label="Read the Kuwait tax advisory case study">&rarr;</a></td></tr>
+          <tr><td class="m">Virtual CFO</td><td class="c">US business group, $100M+ turnover</td><td class="fig">MIS</td><td class="o">Working capital released from inventory; monthly reviews rebuilt into a decision tool.</td><td><a href="https://fintegerglobal.com/our-work/v-cfo-services/" aria-label="Read the virtual CFO case study">&rarr;</a></td></tr>
+          <tr><td class="m">International tax advisory</td><td class="c">Singapore technology group</td><td class="fig">PE / POEM</td><td class="o">Risks mitigated with compliant inter-company and secondment agreements.</td><td><a href="https://fintegerglobal.com/our-work/internation-tax-advisory/" aria-label="Read the international tax case study">&rarr;</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="su-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="form-sheet">
+        <div class="fs-head"><span class="mono">Form No. 04 &middot; Company formation in the UAE</span><span class="mono">Online &middot; 4 sections</span></div>
+        <div class="fs-body">
+          <div>
+            <h2 id="su-h">Setting up a company in <em class="mark">the UAE</em>?</h2>
+            <p>Answer four short sections online, and our team will get back to you with the right set-up.</p>
+            <a class="btn btn-ink" href="https://fintegerglobal.com/business-setup/">Start the questionnaire</a>
+          </div>
+          <ol class="fs-lines">
+            <li><span class="mono">01</span><b>Your business</b><i>Category, activity and when you plan to start</i></li>
+            <li><span class="mono">02</span><b>Company setup</b><i>Shareholders, residence visas, office space, location</i></li>
+            <li><span class="mono">03</span><b>Services you need</b><i>Consulting, financial, legal and more</i></li>
+            <li><span class="mono">04</span><b>Your details</b><i>How to reach you, and whether we should call</i></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission" aria-label="Our mission">
+    <div class="wrap">
+      <span class="mono">Our mission</span>
+      <blockquote>To empower businesses globally by providing judiciously tailored, cost-effective finance solutions that <em>align with their vision</em> and fuel transformative growth.</blockquote>
+    </div>
+  </section>
+
+  <section class="blk" id="partners" aria-labelledby="p-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="p-h">The partners.</h2>
+        <p>Chartered accountants who advise multinationals and represent clients before tax authorities and tribunals.</p>
+      </div>
+      <div class="partners">
+        <article class="partner">
+          <img class="portrait" src="https://fintegerglobal.com/wp-content/uploads/2024/05/mneesh_edited-174x174.jpg" alt="Portrait of Mneesh Bajaj" width="112" height="112" loading="lazy">
+          <h3>Mneesh Bajaj</h3>
+          <p class="role mono">Partner &middot; 17+ years</p>
+          <div class="creds mono"><span>Chartered Accountant</span><span>ADIT, CIOT</span><span>B.Com</span></div>
+          <p>International and corporate tax, Middle East tax law, restructuring and exchange control. Has advised multinationals in India, the UAE, Kuwait, Saudi Arabia, the UK and France, led an APA process and negotiated tax settlements with a Ministry of Finance.</p>
+          <p class="pm mono"><a href="mailto:mb@fintegerglobal.com">mb@fintegerglobal.com</a></p>
+        </article>
+        <article class="partner">
+          <img class="portrait" src="https://fintegerglobal.com/wp-content/uploads/2024/05/Sid_edited-scaled-174x174.jpg" alt="Portrait of Siddharth Gupta" width="112" height="112" loading="lazy">
+          <h3>Siddharth Gupta</h3>
+          <p class="role mono">Partner &middot; 14+ years</p>
+          <div class="creds mono"><span>Chartered Accountant</span><span>LLB</span><span>Company Secretary</span></div>
+          <p>Transfer pricing, international tax, M&amp;A support and finance analytics. Advises IT, energy, pharma, real estate and manufacturing clients across India, the USA, Singapore and the GCC, and appears before tax commissioners and tribunals.</p>
+          <p class="pm mono"><a href="mailto:sg@fintegerglobal.com">sg@fintegerglobal.com</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="offices" aria-labelledby="o-h" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="o-h">Offices.</h2>
+        <p>Dubai and Bangalore, with representative offices in South Korea, Kazakhstan and Cambodia.</p>
+      </div>
+      <div class="offices">
+        <div class="orow"><h3>Dubai</h3><span class="ctry">United Arab Emirates</span><span class="ent">Finteger Global Consultants LLC&#8209;FZ</span><address>Business Center 1, M Floor, The Meydan Hotel, Nad Al Sheba<span class="oc"><a href="mailto:contact@fintegerglobal.com">contact@fintegerglobal.com</a></span></address></div>
+        <div class="orow"><h3>Bangalore</h3><span class="ctry">India</span><span class="ent">Finteger Business Solutions LLP</span><address>33, 3rd Floor, 100 Ft Road, JP Nagar IV Phase, Bangalore 560078<span class="oc"><a href="mailto:contact@fintegerllp.com">contact@fintegerllp.com</a></span></address></div>
+        <div class="orow"><h3>Suwon-si</h3><span class="ctry">South Korea</span><span class="ent">Representative office</span><address>95 Docheong-ro, Yeongtong-gu, Gyeonggi-do<span class="oc">Consulting partner Park Jonghwa, <a href="mailto:jpark@fintegerglobal.kr">jpark@fintegerglobal.kr</a></span></address></div>
+        <div class="orow"><h3>Almaty</h3><span class="ctry">Kazakhstan</span><span class="ent">Representative office</span><address>AFD Plaza, Block 9, Office 816-817, Al-Farabi Avenue 21<span class="oc">Consulting partner Byungsoo You, <a href="mailto:byungsoo@fintegerglobal.com">byungsoo@fintegerglobal.com</a>, <a href="tel:+77717090485">+7 771 709 0485</a></span></address></div>
+        <div class="orow"><h3>Phnom Penh</h3><span class="ctry">Cambodia</span><span class="ent">Representative office</span><address>4th Floor, VTrust Tower, Street 169, Khan 7 Makara<span class="oc">With SM Global Accounting &amp; Consulting. Consulting partner Shin Woong Yang (Paul), <a href="mailto:paul@fintegerglobal.com">paul@fintegerglobal.com</a>, <a href="tel:+85589990853">+855 89 990 853</a></span></address></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact" aria-labelledby="c-h">
+    <div class="wrap">
+      <h2 id="c-h">Start with a <em class="mark">conversation</em>.</h2>
+      <div class="row">
+        <div>
+          <p>Tell us where you operate and what is on your desk: a new tax regime, a compliance backlog or a decision that needs better numbers.</p>
+          <dl class="direct">
+            <div><dt class="mono">General enquiries</dt><dd><a href="mailto:contact@fintegerglobal.com">contact@fintegerglobal.com</a></dd></div>
+            <div><dt class="mono">Mneesh Bajaj</dt><dd><a href="mailto:mb@fintegerglobal.com">mb@fintegerglobal.com</a></dd></div>
+            <div><dt class="mono">Siddharth Gupta</dt><dd><a href="mailto:sg@fintegerglobal.com">sg@fintegerglobal.com</a></dd></div>
+            <div><dt class="mono">Firm profile</dt><dd><a href="https://fintegerglobal.com/profile.pdf">PDF</a></dd></div>
+          </dl>
+        </div>
+        <form class="enquiry" action="#" onsubmit="return false" aria-label="Enquiry form (prototype)">
+          <label><span class="mono">Name</span><input type="text" name="name" autocomplete="name" required></label>
+          <label><span class="mono">Email</span><input type="email" name="email" autocomplete="email" required></label>
+          <label><span class="mono">Phone</span><input type="tel" name="phone" autocomplete="tel" required></label>
+          <label><span class="mono">How can we help?</span><textarea name="message" rows="4" required></textarea></label>
+          <div class="ts" role="img" aria-label="Cloudflare Turnstile security check, as on the live form"><span class="ts-ok" aria-hidden="true"></span><span class="ts-txt">Success!</span><span class="ts-brand"><b>CLOUDFLARE</b><small>Privacy &middot; Help</small></span></div>
+          <button class="btn btn-ink" type="submit">Send enquiry</button>
+          <p class="note">Prototype. On the live site this stays the existing Contact Form 7 form, so the Cloudflare Turnstile spam check and delivery to contact@fintegerglobal.com keep working unchanged.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" aria-label="Finteger Global home"><img src="https://fintegerglobal.com/wp-content/uploads/2019/09/Dark_logo-e1726395239538.png" alt="Finteger Global" width="150" height="40" style="height:40px"></a>
+      <p style="margin-top:16px;max-width:36ch">Tax advisory, tax compliance management and management consulting.</p>
+    </div>
+    <div><h4>Practices</h4><ul><li><a href="https://fintegerglobal.com/service/tax-regulatory-services/">Tax &amp; regulatory</a></li><li><a href="https://fintegerglobal.com/service/managed-services/">Managed services</a></li><li><a href="https://fintegerglobal.com/service/value-added-services/">Value added services</a></li><li><a href="https://fintegerglobal.com/business-setup/">UAE company setup</a></li></ul></div>
+    <div><h4>Firm</h4><ul><li><a href="https://fintegerglobal.com/who-we-are/">Who we are</a></li><li><a href="https://fintegerglobal.com/case-studies/">Case studies</a></li><li><a href="https://fintegerglobal.com/careers/">Careers</a> &middot; <a href="mailto:careers@fintegerglobal.com">careers@fintegerglobal.com</a></li><li><a href="https://fintegerglobal.com/profile.pdf">Firm profile (PDF)</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="https://www.linkedin.com/company/fintegerglobal">LinkedIn</a></li><li><a href="https://www.instagram.com/fintegerglobal/">Instagram</a></li><li><a href="https://www.youtube.com/@fintegerglobal">YouTube</a></li></ul></div>
+  </div>
+  <div class="legal">
+    <span>&copy; <span data-year>2026</span> Finteger Business Solutions LLP | Finteger Global Consultants LLC&#8209;FZ. &ldquo;Finteger&rdquo; is a registered trademark of Finteger Business Solutions (Classes 35 and 36).</span>
+    <span><a href="https://fintegerglobal.com/terms-conditions/">Terms</a> &middot; <a href="https://fintegerglobal.com/privacy-policy/">Privacy</a> &middot; <a href="https://fintegerglobal.com/cookie-policy/">Cookies</a></span>
+  </div>
+</footer>
+<script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+</body>
+</html>
