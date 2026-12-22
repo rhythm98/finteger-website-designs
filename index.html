@@ -4,119 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Finteger Global website: three design directions</title>
+<title>Finteger Global website: the Atlas design</title>
 <link rel="icon" href="https://fintegerglobal.com/wp-content/uploads/2019/09/three-dots.png">
 <style>
 :root{--ink:#1c2a39;--muted:#5d6b7b;--line:#e4e8ee;--navy:#304156;--yellow:#ffcf2f}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f6f7f9;line-height:1.6;font-size:16px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
-header{padding:56px 0 30px}
-h1{font-size:clamp(1.8rem,3vw,2.5rem);margin:0;letter-spacing:-.02em;color:var(--navy)}
+header.wrap{padding-top:56px;padding-bottom:30px}
+h1{font-size:clamp(1.8rem,3vw,2.5rem);margin:0;letter-spacing:-.02em;line-height:1.2;color:var(--navy)}
 header p{max-width:74ch;color:var(--muted);margin:12px 0 0}
-.v2{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:14px;padding:20px 24px}
-.v2 h2{margin:0 0 8px;font-size:1.05rem;color:var(--navy)}
-.v2 ul{margin:0;padding-left:20px;color:#3b4a5c;columns:2;column-gap:40px}
-.v2 li{padding:3px 0;break-inside:avoid}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:box-shadow .25s,transform .25s}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;text-decoration:none;color:inherit;transition:box-shadow .25s,transform .25s}
 .card:hover,.card:focus-visible{box-shadow:0 22px 44px -26px rgba(23,38,54,.45);transform:translateY(-3px)}
 .card:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.thumb{position:relative;aspect-ratio:1440/1500;overflow:hidden;border-bottom:1px solid var(--line);background:#eef1f5}
+.lead{grid-template-columns:1.35fr 1fr;border-left:4px solid var(--yellow)}
+.small{grid-template-columns:220px 1fr}
+.thumb{position:relative;aspect-ratio:1440/1020;overflow:hidden;background:#eef1f5}
 .thumb iframe{position:absolute;left:0;top:0;width:1440px;height:1500px;border:0;transform-origin:0 0;pointer-events:none}
-.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.body h2{margin:0;font-size:1.3rem;color:var(--navy)}
-.body .idea{color:var(--muted)}
-dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
-dt{font-weight:600;color:var(--navy)}
-dd{margin:0;color:#3b4a5c}
-.effort{display:inline-block;font-weight:600;border-radius:6px;padding:0 8px;font-size:14px}
-.low{background:#e3f4e8;color:#1f6b3a}.med{background:#fff3cc;color:#7a5a00}.high{background:#fde6e1;color:#8a2c17}
+.body{padding:26px 28px;display:flex;flex-direction:column;gap:12px}
+.body h2,.body h3{margin:0;font-size:1.5rem;line-height:1.25;color:var(--navy)}
+.body h3{font-size:1.15rem}
+.body p{margin:0;color:var(--muted)}
+ul,ol{margin:0;padding-left:20px;color:#3b4a5c}
+li{padding:3px 0}
 .open{margin-top:auto;padding-top:8px;font-weight:600;color:var(--navy)}
-section.notes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:30px 0 64px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
 .note{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px}
-.note h3{margin:0 0 10px;color:var(--navy);font-size:1.1rem}
-.note ul,.note ol{margin:0;padding-left:20px;color:#3b4a5c}
-.note li{padding:3px 0}
-@media (max-width:1100px){.grid,section.notes{grid-template-columns:1fr}.v2 ul{columns:1}}
+.note h2{margin:0 0 10px;color:var(--navy);font-size:1.1rem}
+.sub{margin:44px 0 0;font-size:1.15rem;color:var(--navy)}
+main.wrap{padding-bottom:64px}
+@media (max-width:1000px){.lead,.pair{grid-template-columns:1fr}}
+@media (max-width:560px){.small{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="wrap">
-  <h1>Finteger Global website: three design directions</h1>
-  <p>Draft homepages for internal review. All three use the same real content from fintegerglobal.com, and each can be built with the website's current theme. Pick one direction, or mix parts; the inner pages then follow it.</p>
-  <div class="v2">
-    <h2>What all three include</h2>
-    <ul>
-      <li>The three service lines and the five published case studies.</li>
-      <li>Finteger's logo, brand colours and partner photos.</li>
-      <li>All five offices, each with its local contact.</li>
-      <li>"Book a consultation" opens an enquiry form on the page.</li>
-      <li>A section for the UAE company set-up questionnaire and its four steps.</li>
-      <li>Menu links to the site's main pages.</li>
-    </ul>
-  </div>
+  <h1>Finteger Global website: the Atlas design</h1>
+  <p>Atlas is the chosen direction for the new website. This draft homepage is for internal review: it uses the real content from fintegerglobal.com, can be built with the website's current theme, and sets the style for the inner pages.</p>
 </header>
 
 <main class="wrap">
-  <div class="grid">
-    <a class="card" href="concept-1-refresh.html">
-      <div class="thumb"><iframe src="concept-1-refresh.html" title="Concept 1 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-      <div class="body">
-        <h2>1. Refresh</h2>
-        <p class="idea">The current navy, yellow and Montserrat, with a real headline, client results up front, readable text, and services and case studies that are easy to scan.</p>
-        <dl>
-          <dt>Best if</dt><dd>you want a quick, low-risk upgrade that stays close to the current look.</dd>
-          <dt>Effort</dt><dd><span class="effort low">Low</span>
-            <ul>
-              <li>theme options for fonts and colours;</li>
-              <li>the home page rebuilt with WPBakery rows;</li>
-              <li>a small child-theme stylesheet.</li>
-            </ul></dd>
-        </dl>
-        <span class="open">Open concept 1 &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="concept-2-ledger.html">
-      <div class="thumb"><iframe src="concept-2-ledger.html" title="Concept 2 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-      <div class="body">
-        <h2>2. Ledger</h2>
-        <p class="idea">A premium advisory look: serif headlines on warm paper, results set out like a financial statement, and an editorial index of services and partners.</p>
-        <dl>
-          <dt>Best if</dt><dd>you want to read like an established advisory firm and lead with results.</dd>
-          <dt>Effort</dt><dd><span class="effort med">Medium</span>
-            <ul>
-              <li>different fonts and background site-wide;</li>
-              <li>custom CSS for the results table and service rows;</li>
-              <li>the header restyled in the theme's header builder;</li>
-              <li>the business-setup page restyled to match.</li>
-            </ul></dd>
-        </dl>
-        <span class="open">Open concept 2 &rarr;</span>
-      </div>
-    </a>
-    <a class="card" href="concept-3-atlas.html">
-      <div class="thumb"><iframe src="concept-3-atlas.html" title="Concept 3 preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-      <div class="body">
-        <h2>3. Atlas</h2>
-        <p class="idea">Dark and global: the five offices on a map drawn from the logo's dot pattern, with local time and a local contact per office, service tiles, and case-study numbers in a sideways row.</p>
-        <dl>
-          <dt>Best if</dt><dd>you want to stand out and lead with the cross-border footprint.</dd>
-          <dt>Effort</dt><dd><span class="effort high">Higher</span>
-            <ul>
-              <li>dark styling on every page and form, including the business-setup page;</li>
-              <li>the map as a custom HTML block;</li>
-              <li>more CSS to re-check after theme updates.</li>
-            </ul></dd>
-        </dl>
-        <span class="open">Open concept 3 &rarr;</span>
-      </div>
-    </a>
-  </div>
+  <a class="card lead" href="concept-3-atlas.html">
+    <div class="thumb"><iframe src="concept-3-atlas.html" title="Atlas preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+    <div class="body">
+      <h2>Atlas</h2>
+      <p>Dark and global, with the cross-border footprint up front.</p>
+      <ul>
+        <li>UAE company setup and KSA company setup buttons, in the menu and in their own section.</li>
+        <li>Seven offices on a map drawn from the logo's dot pattern: Bangalore, Dammam, Riyadh, Dubai, Suwon-si, Almaty and Phnom Penh.</li>
+        <li>Local time and a contact for each office.</li>
+        <li>The partners, with their own photos.</li>
+        <li>The three service lines, and the five published case studies with their numbers up front.</li>
+        <li>"Book a consultation" opens an enquiry form on the page.</li>
+      </ul>
+      <span class="open">Open the Atlas design &rarr;</span>
+    </div>
+  </a>
 
-  <section class="notes">
-    <div class="note">
-      <h3>What every direction aims for</h3>
+  <div class="pair">
+    <section class="note">
+      <h2>What the design aims for</h2>
       <ul>
         <li>A clear main headline that visitors and search engines both read.</li>
         <li>Client results up front: $84.25M corrected, $92.6M identified, 750+ VAT returns.</li>
@@ -124,17 +71,37 @@ section.notes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:30px 0 
         <li>The partners' own photos rather than stock images.</li>
         <li>One clear action everywhere: Book a consultation.</li>
       </ul>
-    </div>
-    <div class="note">
-      <h3>How the chosen design gets built</h3>
+    </section>
+    <section class="note">
+      <h2>How it gets built</h2>
       <ol>
-        <li>Build it on a private copy of the website, with the current theme's own tools.</li>
-        <li>Restyle the contact form and the business-setup page to match.</li>
+        <li>Build it on a private copy of the website, with the current theme's own tools and the map as a custom HTML block.</li>
+        <li>Carry the dark style through every page and form, including the business-setup page.</li>
         <li>Review the copy together.</li>
         <li>Move the approved pages to the live website in one planned step.</li>
       </ol>
-    </div>
-  </section>
+    </section>
+  </div>
+
+  <h2 class="sub">Other directions, kept for reference</h2>
+  <div class="pair" style="margin-top:14px">
+    <a class="card small" href="concept-1-refresh.html">
+      <div class="thumb"><iframe src="concept-1-refresh.html" title="Refresh preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="body">
+        <h3>Refresh</h3>
+        <p>The current navy, yellow and Montserrat, with a real headline and readable text.</p>
+        <span class="open">Open &rarr;</span>
+      </div>
+    </a>
+    <a class="card small" href="concept-2-ledger.html">
+      <div class="thumb"><iframe src="concept-2-ledger.html" title="Ledger preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="body">
+        <h3>Ledger</h3>
+        <p>Serif headlines on warm paper, with results set out like a financial statement.</p>
+        <span class="open">Open &rarr;</span>
+      </div>
+    </a>
+  </div>
 </main>
 <script>
 // Scale each 1440px-wide preview to its card width.

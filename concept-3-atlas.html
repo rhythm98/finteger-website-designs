@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
-<title>Concept 3: Atlas | Finteger Global website redesign (draft)</title>
+<title>Atlas | Finteger Global website redesign (draft)</title>
 <meta name="description" content="Design concept for the Finteger Global website. Draft for internal review.">
 <link rel="icon" href="https://fintegerglobal.com/wp-content/uploads/2019/09/three-dots.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -141,7 +141,7 @@ section.blk{padding:108px 0 112px}
 
 /* partners */
 .partners{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.partner{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:auto 1fr;gap:4px 22px}
+.partner{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:auto 1fr;align-content:start;gap:4px 22px}
 .sq{grid-row:span 2;width:76px;height:76px;border-radius:22px;object-fit:cover;border:1px solid rgba(255,207,47,.35)}
 .partner .pm{grid-column:1/-1;margin-top:14px}
 .partner .pm a{color:var(--yellow);text-decoration:none}
@@ -150,10 +150,11 @@ section.blk{padding:108px 0 112px}
 .partner p{grid-column:1/-1;margin-top:16px;color:#c3cfdd;font-size:16px}
 .partner .chips{grid-column:1/-1;margin-top:16px}
 
-/* UAE company set-up */
+/* company set-up */
 .setup-panel{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center;border:1px solid var(--line-2);border-radius:28px;padding:52px;background:linear-gradient(135deg,rgba(255,207,47,.09),rgba(255,207,47,0) 48%),var(--surface)}
 .setup-panel h2{margin-top:20px;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.1;letter-spacing:-.025em}
 .setup-panel p{margin:14px 0 28px;color:var(--muted);max-width:44ch}
+.setup-panel .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .steps li{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(255,255,255,.02)}
 .steps b{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--yellow)}
@@ -197,6 +198,11 @@ footer a{text-decoration:none}
 footer a:hover{color:#fff}
 footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px;color:var(--dim)}
 
+@media (max-width:1199px){
+  nav.main{display:none}
+  .mnav{display:block}
+  .bar>.btn{margin-left:auto}
+}
 @media (max-width:1060px){
   .hero .wrap{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr}
@@ -207,8 +213,7 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
   footer .wrap{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
-  nav.main,.bar>.btn{display:none}
-  .mnav{display:block}
+  .bar>.btn{display:none}
   .hero{padding:48px 0 56px}
   .stats ul{grid-template-columns:1fr 1fr}
   .stats li{border-left:0;padding:22px 28px;border-top:1px solid var(--line)}
@@ -223,13 +228,17 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
   .partner{grid-template-columns:1fr}
   .sq{grid-row:auto}
   .steps,.enquiry .two{grid-template-columns:1fr}
+  .cta .panel{padding:36px 20px}
+  .cta .panel>*{min-width:0}
+  .direct li{flex-direction:column;gap:2px}
+  .enquiry{padding:22px 18px;grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="concept"><b>Concept 3 of 3: Atlas.</b> Draft for internal review, not the live site.</div>
+<div class="concept"><b>Atlas, the chosen design.</b> Draft for internal review, not the live site.</div>
 
 <header class="site">
   <div class="wrap bar">
@@ -241,6 +250,7 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
         <li><a href="https://fintegerglobal.com/case-studies/">Case studies</a></li>
         <li><a href="https://fintegerglobal.com/careers/">Careers</a></li>
         <li><a class="setup-link" href="https://fintegerglobal.com/business-setup/">UAE company setup</a></li>
+        <li><a class="setup-link" href="https://fintegerglobal.com/contact-us/#riyadh">KSA company setup</a></li>
       </ul>
     </nav>
     <a class="btn btn-y" href="#contact">Book a consultation</a>
@@ -252,6 +262,7 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
         <li><a href="https://fintegerglobal.com/case-studies/">Case studies</a></li>
         <li><a href="https://fintegerglobal.com/careers/">Careers</a></li>
         <li><a href="https://fintegerglobal.com/business-setup/">UAE company setup</a></li>
+        <li><a href="https://fintegerglobal.com/contact-us/#riyadh">KSA company setup</a></li>
         <li><a href="#contact">Book a consultation</a></li>
       </ul>
     </details>
@@ -264,7 +275,7 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
       <div>
         <span class="pill"><i aria-hidden="true"></i>Tax, compliance and CFO services</span>
         <h1 id="h1">One partner for tax and finance, from <span>the Gulf to East Asia</span>.</h1>
-        <p class="lede">Corporate tax, VAT and transfer pricing advice, compliance run by specialists, and finance leadership on demand, delivered from five offices.</p>
+        <p class="lede">Corporate tax, VAT and transfer pricing advice, compliance run by specialists, and finance leadership on demand, delivered from seven offices.</p>
         <div class="ctas">
           <a class="btn btn-y" href="#contact">Book a consultation <span class="arr" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-o" href="#work">See client results</a>
@@ -272,7 +283,7 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
       </div>
       <figure class="mapcard" style="margin:0">
         <svg viewBox="0 0 600 440" role="img" aria-labelledby="map-t">
-          <title id="map-t">Finteger offices in Dubai, Bangalore, Almaty, Suwon-si and Phnom Penh, with recent client work in Kuwait and Singapore</title>
+          <title id="map-t">Finteger offices in Bangalore, Dammam, Riyadh, Dubai, Suwon-si, Almaty and Phnom Penh, with recent client work in Kuwait and Singapore</title>
           <defs>
             <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="rgba(214,226,240,.13)"/></pattern>
             <radialGradient id="fade" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
@@ -285,6 +296,8 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
           </g>
           <g class="glab"><text x="67" y="12">50&#176;E</text><text x="194" y="12">70&#176;E</text><text x="320" y="12">90&#176;E</text><text x="446" y="12">110&#176;E</text><text x="4" y="84">40&#176;N</text><text x="4" y="172">30&#176;N</text><text x="4" y="260">20&#176;N</text><text x="4" y="348">10&#176;N</text></g>
           <g>
+            <path class="arc" d="M96.4 218.2 Q82 203 63.3 206.3"/>
+            <path class="arc" d="M96.4 218.2 Q70 232 42.6 221.3"/>
             <path class="arc" d="M96.4 218.2 Q166.9 240 237.4 325.9"/>
             <path class="arc" d="M96.4 218.2 Q134.7 128.9 233 59.5"/>
             <path class="arc" d="M96.4 218.2 Q323.1 85 549.7 112.1"/>
@@ -294,11 +307,15 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
           <text class="cc" x="60" y="186">KUWAIT</text><text class="cc" x="412" y="423">SINGAPORE</text>
           <g fill="#ffcf2f">
             <circle cx="96.4" cy="218.2" r="5.5"/><circle class="ring" cx="96.4" cy="218.2" r="5.5"/>
+            <circle cx="63.3" cy="206.3" r="4.5"/><circle class="ring" cx="63.3" cy="206.3" r="4.5" style="animation-delay:.3s"/>
+            <circle cx="42.6" cy="221.3" r="4.5"/><circle class="ring" cx="42.6" cy="221.3" r="4.5" style="animation-delay:.8s"/>
             <circle cx="237.4" cy="325.9" r="4.5"/><circle class="ring" cx="237.4" cy="325.9" r="4.5" style="animation-delay:.5s"/>
             <circle cx="233" cy="59.5" r="4.5"/><circle class="ring" cx="233" cy="59.5" r="4.5" style="animation-delay:1s"/>
             <circle cx="549.7" cy="112.1" r="4.5"/><circle class="ring" cx="549.7" cy="112.1" r="4.5" style="animation-delay:1.5s"/>
             <circle cx="410" cy="338.3" r="4.5"/><circle class="ring" cx="410" cy="338.3" r="4.5" style="animation-delay:2s"/>
           </g>
+          <text class="city" x="57" y="201" text-anchor="end">Dammam</text>
+          <text class="city" x="36" y="241">Riyadh</text><text class="cc" x="36" y="254">KSA</text>
           <text class="city" x="106" y="240">Dubai</text><text class="cc" x="106" y="253">UAE</text>
           <text class="city" x="248" y="330">Bangalore</text><text class="cc" x="248" y="343">INDIA</text>
           <text class="city" x="244" y="56">Almaty</text><text class="cc" x="244" y="69">KAZAKHSTAN</text>
@@ -315,7 +332,7 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
       <li><b>36<em>+</em></b><span>Years combined partner experience</span></li>
       <li><b>90<em>+</em></b><span>Clients served</span></li>
       <li><b>9<em>+</em></b><span>Geographies covered</span></li>
-      <li><b>5</b><span>Offices in five countries</span></li>
+      <li><b>7</b><span>Offices in six countries</span></li>
     </ul>
   </div>
 
@@ -356,10 +373,13 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
     <div class="wrap">
       <div class="setup-panel">
         <div>
-          <span class="pill"><i aria-hidden="true"></i>Company formation in the UAE</span>
-          <h2 id="su-h">Setting up a company in the UAE?</h2>
-          <p>Answer four short sections online, and our team will get back to you with the right set-up.</p>
-          <a class="btn btn-y" href="https://fintegerglobal.com/business-setup/">Start the set-up questionnaire <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <span class="pill"><i aria-hidden="true"></i>Company formation in the Gulf</span>
+          <h2 id="su-h">Setting up a company in the UAE or Saudi Arabia?</h2>
+          <p>Choose the country and tell us what you need. Our team will get back to you with the right set-up.</p>
+          <div class="ctas">
+            <a class="btn btn-y" href="https://fintegerglobal.com/business-setup/">UAE company setup <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-y" href="https://fintegerglobal.com/contact-us/#riyadh">KSA company setup <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
         <ol class="steps">
           <li><b>01</b><span>Your business</span><small>Category, activity and when you plan to start</small></li>
@@ -390,12 +410,14 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
   <section class="blk" id="offices" aria-labelledby="off-h" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="off-h">Five offices, one team</h2>
-        <p>Dubai and Bangalore, with representative offices in South Korea, Kazakhstan and Cambodia.</p>
+        <h2 id="off-h">Seven offices, one team</h2>
+        <p>Bangalore, Dammam, Riyadh and Dubai, with representative offices in South Korea, Kazakhstan and Cambodia.</p>
       </div>
       <div class="offices">
-        <div class="orow"><h3><i aria-hidden="true"></i>Dubai</h3><span class="ctry">United Arab Emirates</span><span class="ent"><b>Finteger Global Consultants LLC&#8209;FZ</b>The Meydan Hotel, Nad Al Sheba<span class="lc"><a href="mailto:contact@fintegerglobal.com">contact@fintegerglobal.com</a></span></span><time data-tz="Asia/Dubai">--:--<small>LOCAL TIME</small></time></div>
         <div class="orow"><h3><i aria-hidden="true"></i>Bangalore</h3><span class="ctry">India</span><span class="ent"><b>Finteger Business Solutions LLP</b>JP Nagar IV Phase, Bangalore 560078<span class="lc"><a href="mailto:contact@fintegerllp.com">contact@fintegerllp.com</a></span></span><time data-tz="Asia/Kolkata">--:--<small>LOCAL TIME</small></time></div>
+        <div class="orow"><h3><i aria-hidden="true"></i>Dammam</h3><span class="ctry">Saudi Arabia</span><span class="ent"><b>Finteger Global</b>Fatih Street, Alkhamsah, Eastern Province<span class="lc">Managing Partner Mohammad Hussain Alkhater, <a href="mailto:contact@fintegerglobal.com">contact@fintegerglobal.com</a></span></span><time data-tz="Asia/Riyadh">--:--<small>LOCAL TIME</small></time></div>
+        <div class="orow"><h3><i aria-hidden="true"></i>Riyadh</h3><span class="ctry">Saudi Arabia</span><span class="ent"><b>Finteger Global</b>Roshen Business Front<span class="lc">Managing Partner Mohammad Hussain Alkhater, <a href="mailto:contact@fintegerglobal.com">contact@fintegerglobal.com</a></span></span><time data-tz="Asia/Riyadh">--:--<small>LOCAL TIME</small></time></div>
+        <div class="orow"><h3><i aria-hidden="true"></i>Dubai</h3><span class="ctry">United Arab Emirates</span><span class="ent"><b>Finteger Global Consultants LLC&#8209;FZ</b>The Meydan Hotel, Nad Al Sheba<span class="lc"><a href="mailto:contact@fintegerglobal.com">contact@fintegerglobal.com</a></span></span><time data-tz="Asia/Dubai">--:--<small>LOCAL TIME</small></time></div>
         <div class="orow"><h3><i aria-hidden="true"></i>Suwon-si</h3><span class="ctry">South Korea</span><span class="ent"><b>Representative office</b>Yeongtong-gu, Gyeonggi-do<span class="lc">Consulting partner Park Jonghwa, <a href="mailto:jpark@fintegerglobal.kr">jpark@fintegerglobal.kr</a></span></span><time data-tz="Asia/Seoul">--:--<small>LOCAL TIME</small></time></div>
         <div class="orow"><h3><i aria-hidden="true"></i>Almaty</h3><span class="ctry">Kazakhstan</span><span class="ent"><b>Representative office</b>AFD Plaza, Al-Farabi Avenue<span class="lc">Consulting partner Byungsoo You, <a href="mailto:byungsoo@fintegerglobal.com">byungsoo@fintegerglobal.com</a>, <a href="tel:+77717090485">+7 771 709 0485</a></span></span><time data-tz="Asia/Almaty">--:--<small>LOCAL TIME</small></time></div>
         <div class="orow"><h3><i aria-hidden="true"></i>Phnom Penh</h3><span class="ctry">Cambodia</span><span class="ent"><b>Representative office</b>VTrust Tower, Street 169<span class="lc">With SM Global Accounting &amp; Consulting. Consulting partner Shin Woong Yang (Paul), <a href="mailto:paul@fintegerglobal.com">paul@fintegerglobal.com</a>, <a href="tel:+85589990853">+855 89 990 853</a></span></span><time data-tz="Asia/Phnom_Penh">--:--<small>LOCAL TIME</small></time></div>
@@ -407,11 +429,11 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
     <div class="wrap">
       <div class="sec-head">
         <h2 id="p-h">Led by experienced partners</h2>
-        <p>Chartered accountants who advise multinationals and represent clients before tax authorities and tribunals.</p>
+        <p>International tax experience across India, the Gulf and Europe, with a licensed accounting and tax firm in Saudi Arabia.</p>
       </div>
       <div class="partners">
         <article class="partner">
-          <img class="sq" src="https://fintegerglobal.com/wp-content/uploads/2024/05/mneesh_edited-174x174.jpg" alt="Portrait of Mneesh Bajaj" width="76" height="76" loading="lazy">
+          <img class="sq" src="https://fintegerglobal.com/wp-content/uploads/2019/09/mneesh-bajaj-174x174.jpg" alt="Portrait of Mneesh Bajaj" width="76" height="76" loading="lazy">
           <h3>Mneesh Bajaj</h3>
           <span class="role">Partner &middot; 17+ years</span>
           <p>Has advised multinationals in India, the UAE, Kuwait, Saudi Arabia, the UK and France, led an APA process and negotiated tax settlements with a Ministry of Finance.</p>
@@ -419,12 +441,12 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
           <p class="pm"><a href="mailto:mb@fintegerglobal.com">mb@fintegerglobal.com</a></p>
         </article>
         <article class="partner">
-          <img class="sq" src="https://fintegerglobal.com/wp-content/uploads/2024/05/Sid_edited-scaled-174x174.jpg" alt="Portrait of Siddharth Gupta" width="76" height="76" loading="lazy">
-          <h3>Siddharth Gupta</h3>
-          <span class="role">Partner &middot; 14+ years</span>
-          <p>Advises IT, energy, pharma, real estate and manufacturing clients across India, the USA, Singapore and the GCC, and appears before tax commissioners and tribunals.</p>
-          <div class="chips"><span>Transfer pricing</span><span>M&amp;A support</span><span>Analytics</span><span>CA &middot; LLB &middot; CS</span></div>
-          <p class="pm"><a href="mailto:sg@fintegerglobal.com">sg@fintegerglobal.com</a></p>
+          <img class="sq" src="https://fintegerglobal.com/wp-content/uploads/2019/09/mohammad-hussain-alkhater-174x174.jpg" alt="Portrait of Mohammad Hussain Alkhater" width="76" height="76" loading="lazy">
+          <h3>Mohammad Hussain Alkhater</h3>
+          <span class="role">Managing Partner &middot; Saudi Arabia</span>
+          <p>Our partner in Saudi Arabia and the Managing Partner of Erad, an accounting and tax firm established in 2017, with experience across more than 430 clients and a licence from the Saudi Organization for Chartered and Professional Accountants.</p>
+          <div class="chips"><span>Tax system management</span><span>Accounting</span><span>Bookkeeping</span><span>Financial studies</span></div>
+          <p class="pm"><a href="https://fintegerglobal.com/staff/mohammad-hussain-alkhater/">View profile</a></p>
         </article>
       </div>
     </div>
@@ -438,7 +460,7 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
         <ul class="direct">
           <li><span class="mono">General enquiries</span><a href="mailto:contact@fintegerglobal.com">contact@fintegerglobal.com</a></li>
           <li><span class="mono">Mneesh Bajaj</span><a href="mailto:mb@fintegerglobal.com">mb@fintegerglobal.com</a></li>
-          <li><span class="mono">Siddharth Gupta</span><a href="mailto:sg@fintegerglobal.com">sg@fintegerglobal.com</a></li>
+          <li><span class="mono">Saudi Arabia</span><a href="https://fintegerglobal.com/contact-us/#riyadh">Dammam and Riyadh offices</a></li>
           <li><span class="mono">Firm profile</span><a href="https://fintegerglobal.com/profile.pdf">Download PDF</a></li>
         </ul>
       </div>
@@ -463,7 +485,7 @@ footer .legal{max-width:1240px;margin:0 auto;padding:18px 28px 28px;border-top:1
       <a class="logo" href="#top" aria-label="Finteger Global home"><img src="https://fintegerglobal.com/wp-content/uploads/2019/09/Light_logo-e1726395214254.png" alt="Finteger Global" width="143" height="40"></a>
       <p style="margin-top:16px;max-width:36ch">Tax advisory, tax compliance management and management consulting.</p>
     </div>
-    <div><h4>Services</h4><ul><li><a href="https://fintegerglobal.com/service/tax-regulatory-services/">Tax &amp; regulatory</a></li><li><a href="https://fintegerglobal.com/service/managed-services/">Managed services</a></li><li><a href="https://fintegerglobal.com/service/value-added-services/">Value added services</a></li><li><a href="https://fintegerglobal.com/business-setup/">UAE company setup</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="https://fintegerglobal.com/service/tax-regulatory-services/">Tax &amp; regulatory</a></li><li><a href="https://fintegerglobal.com/service/managed-services/">Managed services</a></li><li><a href="https://fintegerglobal.com/service/value-added-services/">Value added services</a></li><li><a href="https://fintegerglobal.com/business-setup/">UAE company setup</a></li><li><a href="https://fintegerglobal.com/contact-us/#riyadh">KSA company setup</a></li></ul></div>
     <div><h4>Firm</h4><ul><li><a href="https://fintegerglobal.com/who-we-are/">Who we are</a></li><li><a href="https://fintegerglobal.com/case-studies/">Case studies</a></li><li><a href="https://fintegerglobal.com/careers/">Careers</a> &middot; <a href="mailto:careers@fintegerglobal.com">careers@</a></li><li><a href="https://fintegerglobal.com/profile.pdf">Firm profile (PDF)</a></li></ul></div>
     <div><h4>Follow</h4><ul><li><a href="https://www.linkedin.com/company/fintegerglobal">LinkedIn</a></li><li><a href="https://www.instagram.com/fintegerglobal/">Instagram</a></li><li><a href="https://www.youtube.com/@fintegerglobal">YouTube</a></li></ul></div>
   </div>
